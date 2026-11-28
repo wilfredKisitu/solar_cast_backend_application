@@ -1,99 +1,105 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Solar Cast – AI-Powered Solar Power Forecasting Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+![NestJS](https://shields.io)
+![TypeScript](https://shields.io)
+![Node.js](https://shields.io)
+![Renewable Energy AI](https://shields.io)
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Overview
 
-## Description
+**Solar Cast Backend Application** (`solar_cast_backend_application`) is the server-side REST API powering **Solar Cast**, an AI-driven solar power forecasting system designed to support solar energy management systems and optimal economic dispatch planning.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+Built with **NestJS** and **TypeScript**, this backend service ingests meteorological and historical power generation parameters, validates incoming requests, interfaces with machine learning inference models, and delivers short-term and multi-horizon solar power output predictions to client applications.
 
-## Project setup
+## Key Features & Objectives
 
-```bash
-$ npm install
+- **Solar Output Prediction API:** Processes meteorological and historical time-series inputs to forecast upcoming solar power generation (such as next-hour and multi-hour trajectories).
+- **Input Validation & Data Structuring:** Uses NestJS Data Transfer Objects (DTOs) and validation pipes to ensure clean, reliable payloads before inference.
+- **Modular NestJS Architecture:** Organizes controllers, services, and ML inference connectors into maintainable, scalable modules.
+- **Energy Management Integration:** Designed to serve real-time predictions to frontend dashboards, microgrid controllers, and economic dispatch workflows.
+
+## System Workflow
+
+1. **Client Request:** The frontend dashboard or energy management client submits meteorological and historical generation data via REST endpoints.
+2. **Validation & Preprocessing:** The NestJS controller validates the incoming payload structure and prepares features for inference.
+3. **AI Model Inference:** The service passes the structured features to the forecasting model/inference layer to compute predicted solar power output.
+4. **JSON Response:** The API returns the forecasted power values and metadata to the client for visualization or dispatch scheduling.
+
+## Project Structure
+
+```text
+solar_cast_backend_application/
+├── src/                    # Core NestJS application source code (controllers, services, DTOs, modules)
+├── test/                   # End-to-end (e2e) and integration test suites
+├── .gitignore              # Git ignore rules
+├── .prettierrc             # Code formatting rules
+├── eslint.config.mjs       # ESLint configuration
+├── nest-cli.json           # NestJS CLI configuration
+├── package.json            # Project dependencies and npm scripts
+├── tsconfig.build.json     # TypeScript build configuration
+└── tsconfig.json           # Base TypeScript configuration
 ```
 
-## Compile and run the project
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** (v18 or higher recommended)
+- **npm** or **yarn**
+- Configured ML model service or inference weights (if running external Python/ONNX inference)
+
+### Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com
+   cd solar_cast_backend_application
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment variables:**
+   Create a `.env` file in the root directory and configure your server port and model/database settings:
+   ```env
+   PORT=3000
+   # MODEL_SERVICE_URL=http://localhost:8000
+   ```
+
+### Running the Application
 
 ```bash
-# development
-$ npm run start
+# Development mode
+npm run start
 
-# watch mode
-$ npm run start:dev
+# Watch mode (auto-reload on file changes)
+npm run start:dev
 
-# production mode
-$ npm run start:prod
+# Production mode
+npm run start:prod
 ```
 
-## Run tests
+### Running Tests
 
 ```bash
-# unit tests
-$ npm run test
+# Unit tests
+npm run test
 
-# e2e tests
-$ npm run test:e2e
+# End-to-end (e2e) tests
+npm run test:e2e
 
-# test coverage
-$ npm run test:cov
+# Test coverage
+npm run test:cov
 ```
 
-## Deployment
+## Related Repositories
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+- **Frontend Application:** [Solar Cast Frontend Application](https://github.com) – Client dashboard for visualizing solar power forecasts and meteorological inputs.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## Author
 
-```bash
-$ npm install -g mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+**Wilfred Kisitu**  
+Computer Engineer | Applied AI Researcher  
+- **GitHub:** [@wilfredKisitu](https://github.com/wilfredKisitu)
